@@ -63,3 +63,13 @@ preserve all these attributes during a write can evade detection.
   remaining count, and never include file contents by default. No event means no
   agent invocation or user notification. A host that only supports scheduled agent
   runs cannot guarantee this; use an event-driven worker when available.
+
+## When the agent cannot keep a process alive
+
+If tool sessions kill background processes, explain the limitation and offer
+host-level persistence. Read [references/persistence.md](references/persistence.md)
+for Linux systemd, temporary nohup/disown, and Windows Task Scheduler or service
+wrapper guidance. Ask the user to run the OS setup when required by access or
+authorization. Verify both the watcher and the messenger consumer. A running
+service alone does not deliver alerts. Avoid launching a new continuous watcher
+on every cron tick.
