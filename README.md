@@ -68,3 +68,15 @@ python3 -m unittest discover -s tests -v
 ```
 
 See [SKILL.md](SKILL.md) for the agent workflow and [scripts/watch.py](scripts/watch.py) for the implementation.
+
+## Keep watching after the agent session ends
+
+If your agent's command sessions terminate background processes, ask it to
+help set up an OS-managed service. Linux supports a systemd user service;
+Windows can use Task Scheduler or an approved Windows service wrapper.
+For temporary Linux use, nohup and disown may work subject to host policies.
+
+See [Linux and Windows setup](references/persistence.md) for configuration,
+stopping instructions and messenger delivery requirements. Interval mode runs
+its own timer while the process is alive. Repeatedly launching it from cron
+can create duplicate watchers.
